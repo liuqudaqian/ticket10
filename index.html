@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>船票极速接单台 · 薄荷绿官网版</title>
+<style>
+:root{
+  --bg:#effaf5;--panel:#ffffff;--panel2:#f7fffb;--line:rgba(20,117,82,.13);
+  --ink:#123326;--muted:#6f9385;--blue:#18b97d;--blue2:#dff8ee;
+  --red:#e84142;--red2:#fff0f0;--gray:#edf3f0;--green:#18c58a;--amber:#ffb020;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#e7fbf2 0%,#f8fffc 42%,#eefaf5 100%);color:var(--ink)}
+.app{width:min(100vw,520px);height:100dvh;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 10px);display:grid;grid-template-rows:auto auto auto 1fr auto;gap:8px;}
+.header{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 0}.title{display:flex;align-items:center;gap:9px}.logo{width:32px;height:32px;border-radius:12px;background:linear-gradient(135deg,#27d79a,#0fa773);display:grid;place-items:center;font-weight:1000;color:white;box-shadow:0 10px 24px rgba(24,185,125,.24)}h1{margin:0;font-size:18px;letter-spacing:-.3px}.sub{font-size:10px;color:var(--muted);margin-top:1px}.counter{padding:7px 11px;border-radius:999px;background:#ffffff;color:#123326;font-size:13px;font-weight:1000;box-shadow:0 8px 18px rgba(255,255,255,.12)}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(247,255,251,.90));border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 30px rgba(21,139,94,.10);backdrop-filter:blur(18px)}
+.cabin{padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.cabin button{border:1px solid var(--line);height:42px;border-radius:16px;background:#f3fbf7;color:#28614e;font-weight:1000;font-size:14px}.cabin button.active{background:var(--red);border-color:rgba(255,255,255,.18);color:white;box-shadow:0 12px 24px rgba(232,65,66,.32)}
+.dates{padding:8px;overflow:hidden}.date-strip{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:1px 2px 3px}.date-strip::-webkit-scrollbar{display:none}.date-btn{flex:0 0 64px;height:42px;border:1px solid var(--line);border-radius:16px;background:#f4fcf8;color:#23614d;font-weight:1000;font-size:12px;line-height:1.05;scroll-snap-align:start}.date-btn small{display:block;color:var(--muted);font-size:9px;font-weight:900;margin-top:3px}.date-btn.active{background:var(--blue);color:white;border-color:transparent;box-shadow:0 10px 20px rgba(24,185,125,.20)}.date-btn.active small{color:rgba(255,255,255,.78)}
+.routes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 3px}.routes::-webkit-scrollbar{display:none}.route{flex:0 0 auto;border:1px solid var(--line);height:36px;padding:0 12px;border-radius:999px;background:#f3fbf7;color:#36745e;font-size:13px;font-weight:1000}.route.active{background:#18b97d;color:white;border-color:#18b97d}.route.hot::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:5px;vertical-align:1px}
+.board{min-height:0;padding:10px;display:grid;grid-template-rows:auto 1fr;gap:8px}.route-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.route-name{font-size:21px;font-weight:1000;letter-spacing:-.6px}.route-tip{font-size:11px;color:var(--muted);font-weight:800}.ship-count{font-size:11px;font-weight:1000;color:#4c806d;background:#f1fbf7;border:1px solid var(--line);padding:6px 8px;border-radius:999px;white-space:nowrap}.time-zone{min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}.period{min-height:0;display:grid;grid-template-columns:32px 1fr;gap:7px;align-items:stretch}.p-label{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:1px;display:grid;place-items:center;border-radius:14px;background:#eefaf5;color:#6d9b8a;font-size:12px;font-weight:1000}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.time{position:relative;border:1px solid rgba(20,117,82,.13);border-radius:14px;background:linear-gradient(180deg,#ffffff,#f0fbf6);color:#153c2d;font-size:14px;font-weight:1000;min-height:36px}.time:active{transform:scale(.96)}.time.unstable{background:rgba(160,170,186,.17);color:#8e9aab;border-style:dashed}.time.unstable:after{content:"不稳";position:absolute;right:4px;top:3px;font-size:8px;color:#aeb8c6;font-weight:900}.time.selected{background:var(--red);border-color:#ff7474;color:white;box-shadow:0 0 0 2px rgba(232,65,66,.18) inset,0 8px 20px rgba(232,65,66,.22)}.time.selected:after{color:white}.empty{opacity:.22}
+.console{display:grid;grid-template-rows:auto;gap:7px}.output{padding:8px;display:grid;grid-template-columns:1fr 76px;gap:7px}.result{height:82px;border:0;outline:none;resize:none;border-radius:16px;background:#ffffff;color:#123326;padding:10px;font-size:13px;line-height:1.45;font-weight:750}.ops{display:grid;grid-template-rows:1fr 1fr 1fr;gap:6px}.ops button,.ops a{border:0;border-radius:15px;font-size:13px;font-weight:1000;text-decoration:none;display:grid;place-items:center}.copy{background:var(--blue);color:white}.official{background:#123326;color:white}.clear{background:#f3fbf7;color:#34715c;border:1px solid var(--line)!important}.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%) translateY(20px);opacity:0;transition:.22s;background:white;color:#123326;padding:10px 15px;border-radius:999px;font-size:13px;font-weight:1000;box-shadow:0 12px 28px rgba(0,0,0,.26);pointer-events:none}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-height:720px){.app{gap:6px;padding-top:6px;padding-bottom:6px}.header{display:none}.cabin button{height:36px}.dates{padding:6px}.date-btn{height:36px;flex-basis:58px}.route{height:32px}.board{padding:8px}.route-name{font-size:18px}.time{min-height:30px;font-size:13px}.result{height:70px}.trips{padding:7px}.chip{padding:6px 8px}.p-label{font-size:11px}}
+@media(min-width:900px){.app{width:min(100vw,920px);grid-template-columns:300px 1fr;grid-template-rows:auto auto 1fr auto}.header{grid-column:1/-1}.cabin{grid-column:1}.dates{grid-column:1}.routes{grid-column:2;grid-row:2}.board{grid-column:2;grid-row:3}.console{grid-column:1/-1}.grid{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="title"><div class="logo">票</div><div><h1>船票接单台</h1><div class="sub">薄荷绿 · 30天横滑 · 官网快查</div></div></div>
+    <div class="counter" id="selectedCount">已选船班 0</div>
+  </div>
+  <div class="panel cabin" id="cabinGrid"></div>
+  <div class="panel dates"><div class="date-strip" id="dateStrip" aria-label="横向滑动选择日期"></div></div>
+  <div class="routes" id="tabs"></div>
+  <div class="panel board"><div class="route-head"><div><div class="route-name" id="routeTitle"></div><div class="route-tip">灰色=不稳定船班；红色=已选择</div></div><div class="ship-count" id="countBadge"></div></div><div class="time-zone" id="timeArea"></div></div>
+  <div class="console"><div class="panel output"><textarea class="result" id="result" placeholder="选择船班后自动生成..." readonly></textarea><div class="ops"><button class="copy" onclick="copyText()">复制</button><a class="official" href="https://www.oceanjet.net/" target="_blank" rel="noopener">官网</a><button class="clear" onclick="clearTrips()">清空</button></div></div></div>
+</div>
+<div class="toast" id="toast">已复制</div>
+<script>
+const routes=[
+{name:"宿务 → 薄荷",output:"宿务 CEBU → 薄荷 TAG",short:"宿→博",times:["5:10AM","6:00AM","7:00AM","8:20AM","9:20AM","10:40AM","11:40AM","12:20PM","1:00PM","2:00PM","3:20PM","4:20PM","5:40PM","6:40PM"],unstable:["12:20PM","6:40PM"]},
+{name:"薄荷 → 宿务",output:"薄荷 TAG → 宿务 CEBU",short:"博→宿",times:["6:00AM","7:05AM","8:20AM","9:20AM","10:00AM","10:40AM","11:40AM","1:00PM","2:00PM","3:20PM","4:20PM","5:00PM","5:40PM","6:30PM"],unstable:["10:00AM","6:30PM"]},
+{name:"薄荷 → 锡岛",output:"薄荷 TAG → 锡岛 SIQ",short:"博→锡",times:["7:30AM","2:40PM","3:20PM"],unstable:["2:40PM"]},
+{name:"锡岛 → 薄荷",output:"锡岛 SIQ → 薄荷 TAG",short:"锡→博",times:["7:20AM","8:20AM","2:30PM"],unstable:["7:20AM"]},
+{name:"锡岛 → 杜马",output:"锡岛 SIQ → 杜马 DUM",short:"锡→杜",times:["5:00AM","6:00AM","10:00AM","12:00PM","4:40PM","6:00PM"],unstable:["5:00AM","4:40PM"]},
+{name:"杜马 → 锡岛",output:"杜马 DUM → 锡岛 SIQ",short:"杜→锡",times:["6:20AM","7:20AM","11:00AM","1:00PM","5:30PM","7:10PM"],unstable:["6:20AM","5:30PM"]},
+{name:"薄荷 → 杜马",output:"薄荷 TAG → 杜马 DUM",short:"博→杜",times:["10:40AM"],unstable:[]},
+{name:"杜马 → 薄荷",output:"杜马 DUM → 薄荷 TAG",short:"杜→博",times:["1:00PM"],unstable:[]},
+{name:"宿务 → 薄荷 → 锡岛",output:"宿务 CEBU → 薄荷 TAG → 锡岛 SIQ",short:"宿→博→锡",times:["5:10AM","1:00PM"],unstable:[]},
+{name:"锡岛 → 薄荷 → 宿务",output:"锡岛 SIQ → 薄荷 TAG → 宿务 CEBU",short:"锡→博→宿",times:["8:20AM","2:30PM"],unstable:[]},
+{name:"宿务 → 薄荷 → 杜马",output:"宿务 CEBU → 薄荷 TAG → 杜马 DUM",short:"宿→博→杜",times:["8:20AM"],unstable:[]},
+{name:"杜马 → 薄荷 → 宿务",output:"杜马 DUM → 薄荷 TAG → 宿务 CEBU",short:"杜→博→宿",times:["1:00PM"],unstable:[]}
+];
+let baseDate=new Date(),selectedDate=new Date(),activeRoute=0,selectedCabin="经济舱TC",trips=[];
+function pad(n){return String(n).padStart(2,"0")}function mdDate(d){return `${d.getMonth()+1}月${d.getDate()}日`}function keyDate(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}function week(d){return ['日','一','二','三','四','五','六'][d.getDay()]}
+function renderCabins(){const box=document.getElementById('cabinGrid');box.innerHTML='';['经济舱TC','商务舱BC','露天仓OA'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===selectedCabin?'active':'';b.onclick=()=>{selectedCabin=c;renderCabins();toast('仓位 '+c)};box.appendChild(b)})}
+function renderDates(){const box=document.getElementById('dateStrip');box.innerHTML='';let today=new Date();today.setHours(0,0,0,0);for(let i=0;i<31;i++){const d=addDays(today,i);const b=document.createElement('button');b.className='date-btn'+(keyDate(d)===keyDate(selectedDate)?' active':'');b.innerHTML=`${d.getMonth()+1}/${d.getDate()}<small>${i===0?'今天':'周'+week(d)}</small>`;b.onclick=()=>{selectedDate=d;renderDates();renderTimes();updateText();setTimeout(()=>b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}),20)};box.appendChild(b)}}
+function renderTabs(){const tabs=document.getElementById('tabs');tabs.innerHTML='';routes.forEach((r,i)=>{const b=document.createElement('button');b.className='route '+(i===activeRoute?'active ':'')+(i<2?'hot':'');b.textContent=r.short;b.onclick=()=>{activeRoute=i;renderTabs();renderTimes()};tabs.appendChild(b)})}
+function periodName(t){let h=parseInt(t.split(':')[0]);const pm=t.includes('PM');if(pm&&h!==12)h+=12;if(!pm&&h===12)h=0;if(h<11)return '早';if(h<14)return '中';if(h<18)return '下';return '晚'}
+function renderTimes(){const r=routes[activeRoute];document.getElementById('routeTitle').textContent=r.short+'｜'+r.name;document.getElementById('countBadge').textContent=r.times.length+' 个班次';const groups={早:[],中:[],下:[],晚:[]};r.times.forEach(t=>groups[periodName(t)].push(t));const area=document.getElementById('timeArea');area.innerHTML='';['早','中','下','晚'].forEach(p=>{const row=document.createElement('div');row.className='period';row.innerHTML=`<div class="p-label">${p}</div><div class="grid"></div>`;const grid=row.querySelector('.grid');if(!groups[p].length){grid.innerHTML='<div class="empty"></div>';area.appendChild(row);return}groups[p].forEach(t=>{const b=document.createElement('button');const un=(r.unstable||[]).includes(t);const sel=trips.some(x=>x.date===mdDate(selectedDate)&&x.route===r.output&&x.time===t);b.className='time'+(un?' unstable':'')+(sel?' selected':'');b.textContent=t;b.onclick=()=>addTrip(r,t);grid.appendChild(b)});area.appendChild(row)})}
+function playMuyu(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=window.__ctx||(window.__ctx=new AC());if(ctx.state==='suspended')ctx.resume();const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(500,now);osc.frequency.exponentialRampToValueAtTime(170,now+.09);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.45,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+.18);osc.connect(gain).connect(ctx.destination);osc.start(now);osc.stop(now+.2)}catch(e){}}
+function addTrip(route,time){playMuyu();trips.push({date:mdDate(selectedDate),route:route.output,short:route.short,time,cabin:selectedCabin});renderTimes();updateText();copyText(true);toast('功德+1 · 已复制')}
+function renderTrips(){/* 已按要求删除“已选行程”横条区域，仅保留底部输出文本。 */}
+function updateText(){renderTrips();document.getElementById('selectedCount').textContent='已选船班 '+trips.length;document.getElementById('result').value=trips.length?'\n'+trips.map((x,i)=>`（${i+1}）${x.date}  ${x.route}  ${x.time}  ${x.cabin}`).join('\n')+'\n':''}
+function removeTrip(i){trips.splice(i,1);renderTimes();updateText()}function clearTrips(){trips=[];renderTimes();updateText();toast('已清空')}
+async function copyText(silent=false){const text=document.getElementById('result').value;if(!text.trim())return;try{await navigator.clipboard.writeText(text)}catch(e){const r=document.getElementById('result');r.removeAttribute('readonly');r.select();document.execCommand('copy');r.setAttribute('readonly','readonly')}if(!silent)toast('已复制 ✔')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('show'),1200)}
+renderCabins();renderDates();renderTabs();renderTimes();updateText();
+</script>
+</body>
+</html>
